@@ -7,7 +7,7 @@ You are recommended to [use it manually](https://github.com/johnlui/Pitaya/#manu
 Just give Google a hit:
 
 ```swift
-Pitaya.request(.GET, url: "http://www.google.com", errorCallback: nil, callback: nil)
+Pitaya.request(.GET, url: "https://www.google.com", errorCallback: nil, callback: nil)
 ```
 
 ###GET with callback
