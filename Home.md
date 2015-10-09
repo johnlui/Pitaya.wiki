@@ -1,47 +1,101 @@
-## Basic use
-
-You are recommended to [use it manually](https://github.com/johnlui/Pitaya/#manually).
-
-### Import
+## Import
 If you drag Pitaya project into your project, you may need to import it before use it:
 
 ```swift
 import Pitaya
 ```
 
-### GET
+## Use
 
-Just give Google a hit:
-
-```swift
-Pitaya.request(.GET, url: "https://www.google.com", errorCallback: nil, callback: nil)
-```
-
-### GET with callback
+### Basic Use
 
 ```swift
-Pitaya.request(.GET, url: "http://httpbin.org/get", errorCallback: nil) { (data, response) -> Void in
-    print("Got it!")
+Pita.build(HTTPMethod: .GET, url: "https://httpbin.org/get?hello=Hello%20Pitaya!")
+    .responseJSON { (json, response) -> Void in
+        print(json["args"]["hello"].stringValue)
 }
 ```
 
-### GET the String
+A basic request needs only two method: build() and responseData(), and other modifications are all optional.
+
+### Response
+
+There are `responseData()`, `responseJSON()` and `responseString()` can give us a response.
+
+### Error callback
 
 ```swift
-Pitaya.request(.GET, url: "http://httpbin.org/get", errorCallback: nil) { (data, response) -> Void in
-    let string = NSString(data: data!, encoding: NSUTF8StringEncoding) as! String
-    print(string)
+.onNetworkError({ (error) -> Void in
+    print("network offline!")
+})
+```
+
+### Basic Auth
+
+```swift
+.setBasicAuth("user", password: "passwd")
+```
+
+### Params
+
+Pitaya will deal with params in different ways while GET or POST method, just give params to me.
+
+```swift
+.addParams(["hello": "params"])
+```
+
+### Files
+
+```swift
+let file = File(name: "file", url: NSBundle.mainBundle().URLForResource("Pitaya", withExtension: "png")!)
+... ...
+.addFiles([file])
+```
+
+### SSL pinning
+
+```swift
+let certData = NSData(contentsOfFile: NSBundle.mainBundle().pathForResource("lvwenhancom", ofType: "cer")!)!
+... ...
+.addSSLPinning(LocalCertData: certData) { () -> Void in
+    print("Under Man-in-the-middle attack!")
 }
 ```
 
-### GET all http headers
+### HTTP Raw Body
 
 ```swift
-Pitaya.request(.GET, url: "http://httpbin.org/get", errorCallback: nil) { (data, response) -> Void in
-    for (i,j) in response!.allHeaderFields {
-        print("\(i): \(j)")
+.setHTTPBodyRaw("http body")
+```
+
+If you want to set a JSON string to http body in raw:
+
+```swift
+let json: JSONND = ["user": "JohnLui", "love": "you"]
+... ...
+.setHTTPBodyRaw(json.jsonStringValue)
+```
+
+### All methods
+A request with Params, Files, Basic Auth, SSL pinning, HTTP Raw Body.
+
+```swift
+// A request with Params, Files, Basic Auth, SSL pinning, HTTP Raw Body and NetworkError callback
+let file = File(name: "file", url: NSBundle.mainBundle().URLForResource("Pitaya", withExtension: "png")!)
+let certData = NSData(contentsOfFile: NSBundle.mainBundle().pathForResource("lvwenhancom", ofType: "cer")!)!
+let json: JSONND = ["user": "JohnLui", "love": "you"]
+Pita.build(HTTPMethod: .GET, url: "https://lvwenhan.com/")
+    .addParams(["hello": "params"])
+    .addFiles([file])
+    .setBasicAuth("user", password: "passwd")
+    .setHTTPBodyRaw(json.jsonStringValue)
+    .onNetworkError({ (error) -> Void in
+        print("network offline!")
+    })
+    .addSSLPinning(LocalCertData: certData) { () -> Void in
+        print("Under Man-in-the-middle attack!")
     }
+    .responseString { (string, response) -> Void in
+        print("HTTP status: " + response!.statusCode.description)
 }
 ```
-
-
