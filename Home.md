@@ -52,6 +52,12 @@ let file = File(name: "file", url: NSBundle.mainBundle().URLForResource("Pitaya"
 .addFiles([file])
 ```
 
+### Custom request HTTP headers
+
+```swift
+.setHTTPHeader(Name: "Accept", Value: "application/json")
+```
+
 ### SSL pinning
 
 ```swift
@@ -87,6 +93,7 @@ let json: JSONND = ["user": "JohnLui", "love": "you"]
 Pita.build(HTTPMethod: .GET, url: "https://lvwenhan.com/")
     .addParams(["hello": "params"])
     .addFiles([file])
+    .setHTTPHeader(Name: "Accept", Value: "application/json")
     .setBasicAuth("user", password: "passwd")
     .setHTTPBodyRaw(json.jsonStringValue)
     .onNetworkError({ (error) -> Void in
