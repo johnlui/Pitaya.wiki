@@ -71,7 +71,7 @@ let certData = NSData(contentsOfFile: NSBundle.mainBundle().pathForResource("lvw
 ### HTTP Raw Body
 
 ```swift
-.setHTTPBodyRaw("http body", isJSON: true)
+.setHTTPBodyRaw("http body")
 ```
 
 If you want to set a JSON string to http body in raw:
@@ -79,7 +79,7 @@ If you want to set a JSON string to http body in raw:
 ```swift
 let json: JSONND = ["user": "JohnLui", "love": "you"]
 ... ...
-.setHTTPBodyRaw(json.jsonStringValue)
+.setHTTPBodyRaw(json.jsonStringValue, isJSON: true)
 ```
 
 ### All methods
