@@ -80,7 +80,7 @@ If you want to set a JSON string to http body in raw:
 ```swift
 let json: JSONND = ["user": "JohnLui", "love": "you"]
 ... ...
-.setHTTPBodyRaw(json.jsonStringValue, isJSON: true)
+.setHTTPBodyRaw(json.RAWValue, isJSON: true)
 ```
 
 ### All methods
@@ -96,7 +96,7 @@ Pita.build(HTTPMethod: .GET, url: "https://lvwenhan.com/")
     .addFiles([file])
     .setHTTPHeader(Name: "Accept", Value: "application/json")
     .setBasicAuth("user", password: "passwd")
-    .setHTTPBodyRaw(json.jsonStringValue)
+    .setHTTPBodyRaw(json.RAWValue)
     .onNetworkError({ (error) -> Void in
         print("network offline!")
     })
