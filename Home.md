@@ -3,7 +3,6 @@ If you drag Pitaya project into your project, you may need to import it before u
 
 ```swift
 import Pitaya
-import JSONNeverDie
 ```
 
 ## Use
