@@ -140,3 +140,39 @@ Pita.build(HTTPMethod: .POST, url: "http://httpbin.org/post")
         print(json["json"]["love"].stringValue) // get 'you'
 }
 ```
+
+## Structure
+
+Pitaya class is a API layer of PitayaManager which makes APIs more elegant. If you want to send a request with Pitaya, just do 3 steps:
+
+### build up a Pitaya object
+
+```swift
+let pita = Pita.build(HTTPMethod: .GET, url: "https://httpbin.org/get?hello=Hello%20Pitaya!")
+```
+
+### change something of the Pitaya object
+
+```swift
+pitaya.addParams(["hello": "params"])
+pitaya.addFiles([file])
+pitaya.setHTTPHeader(Name: "Accept", Value: "application/json")
+pitaya.setBasicAuth("user", password: "passwd")
+pitaya.setHTTPBodyRaw(json.RAWValue)
+pitaya.onNetworkError({ (error) -> Void in
+    print("network offline!")
+})
+pitaya.addSSLPinning(LocalCertData: certData) { () -> Void in
+    print("Under Man-in-the-middle attack!")
+}
+```
+
+### fire up
+
+```swift
+pitaya.responseJSON { (json, response) -> Void in
+    print(json["args"]["hello"].stringValue)
+}
+```
+
+You can get data in NSData or String type by using [some other methods](#response).
