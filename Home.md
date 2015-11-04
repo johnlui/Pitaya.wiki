@@ -55,7 +55,11 @@ Pita.build(HTTPMethod: .GET, url: "https://httpbin.org/get?hello=Hello%20Pitaya!
 ### Basic Auth
 
 ```swift
-.setBasicAuth("user", password: "passwd")
+Pita.build(HTTPMethod: .GET, url: "http://httpbin.org/basic-auth/user/passwd")
+    .setBasicAuth("user", password: "passwd")
+    .responseData { (data, response) -> Void in
+        print(response?.statusCode) // get '200'
+}
 ```
 
 ### Params
