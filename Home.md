@@ -143,7 +143,7 @@ Pita.build(HTTPMethod: .POST, url: "http://httpbin.org/post")
 
 ## Structure
 
-Pitaya class is a API layer of PitayaManager which makes APIs more elegant. If you want to send a request with Pitaya, just do 3 steps:
+`Pitaya` class is an API layer of PitayaManager to make APIs more elegant. If you want to send a request with Pitaya, just do 3 steps:
 
 ### build up a Pitaya object
 
