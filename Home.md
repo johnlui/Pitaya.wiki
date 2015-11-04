@@ -64,71 +64,79 @@ Pita.build(HTTPMethod: .GET, url: "http://httpbin.org/basic-auth/user/passwd")
 
 ### Params
 
-Pitaya will deal with params in different ways while GET or POST method, just give params to me.
+Pitaya will deal with params in different ways whether under 'GET' or 'POST' method, just give your params to her.
 
 ```swift
-.addParams(["hello": "params"])
+Pita.build(HTTPMethod: .GET, url: "http://httpbin.org/get?hello=param")
+    .responseJSON { (json, response) -> Void in
+        print(json["args"]["hello"].stringValue) // get 'param'
+}
 ```
 
 ### Files
 
 ```swift
 let file = File(name: "file", url: NSBundle.mainBundle().URLForResource("Pitaya", withExtension: "png")!)
-... ...
-.addFiles([file])
+Pita.build(HTTPMethod: .POST, url: "http://staticonsae.sinaapp.com/pitaya.php")
+    .addParams(["param": "test"])
+    .addFiles([file])
+    .responseString{ (string, response) -> Void in
+        print(string!) // get '1'
+}
 ```
 
 ### Custom request HTTP headers
 
 ```swift
-.setHTTPHeader(Name: "Accept", Value: "application/json")
+let name = "Accept"
+let value = "application/json"
+
+Pita.build(HTTPMethod: .GET, url: "http://httpbin.org/headers")
+    .setHTTPHeader(Name: name, Value: value)
+    .responseJSON { (json, response) -> Void in
+        print(json["headers"][name].stringValue) // get 'application/json'
+}
 ```
 
 ### SSL pinning
 
 ```swift
 let certData = NSData(contentsOfFile: NSBundle.mainBundle().pathForResource("lvwenhancom", ofType: "cer")!)!
-... ...
-.addSSLPinning(LocalCertData: certData) { () -> Void in
-    print("Under Man-in-the-middle attack!")
+
+Pita.build(HTTPMethod: .GET, url: "https://lvwenhan.com/")
+    .addSSLPinning(LocalCertData: self.certData, SSLValidateErrorCallBack: { () -> Void in
+        print("Under the Man-in-the-middle attack!")
+    })
+    .responseString { (string, response) -> Void in
+        dump(string)
 }
 ```
 
 ### HTTP Raw Body
 
 ```swift
-.setHTTPBodyRaw("http body")
+Pita.build(HTTPMethod: .POST, url: "http://httpbin.org/post")
+    .setHTTPBodyRaw("http body")
+    .responseJSON { (json, response) -> Void in
+        print(json["data"].stringValue) // get 'http body'
+}
 ```
 
 If you want to set a JSON string to http body in raw:
 
 ```swift
 let json: JSONND = ["user": "JohnLui", "love": "you"]
-... ...
-.setHTTPBodyRaw(json.RAWValue, isJSON: true)
-```
 
-### All methods
-A request with Params, Files, Basic Auth, SSL pinning, HTTP Raw Body.
-
-```swift
-// A request with Params, Files, Basic Auth, SSL pinning, HTTP Raw Body and NetworkError callback
-let file = File(name: "file", url: NSBundle.mainBundle().URLForResource("Pitaya", withExtension: "png")!)
-let certData = NSData(contentsOfFile: NSBundle.mainBundle().pathForResource("lvwenhancom", ofType: "cer")!)!
-let json: JSONND = ["user": "JohnLui", "love": "you"]
-Pita.build(HTTPMethod: .GET, url: "https://lvwenhan.com/")
-    .addParams(["hello": "params"])
-    .addFiles([file])
-    .setHTTPHeader(Name: "Accept", Value: "application/json")
-    .setBasicAuth("user", password: "passwd")
-    .setHTTPBodyRaw(json.RAWValue)
-    .onNetworkError({ (error) -> Void in
-        print("network offline!")
-    })
-    .addSSLPinning(LocalCertData: certData) { () -> Void in
-        print("Under Man-in-the-middle attack!")
-    }
-    .responseString { (string, response) -> Void in
-        print("HTTP status: " + response!.statusCode.description)
+Pita.build(HTTPMethod: .POST, url: "http://httpbin.org/post")
+    .setHTTPBodyRaw(json.RAWValue, isJSON: true)
+    .responseJSON { (json, response) -> Void in
+        print(json["data"].stringValue)
+        // get:
+        // {
+        //   "love" : "you",
+        //   "user" : "JohnLui"
+        // }
+        print(json["json"]["user"].stringValue) // get 'JohnLui'
+        print(json["json"]["love"].stringValue) // get 'you'
 }
 ```
