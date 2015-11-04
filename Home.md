@@ -20,14 +20,36 @@ A basic request needs only two method: build() and responseData(), and other mod
 
 ### Response
 
-There are `responseData()`, `responseJSON()` and `responseString()` can give us a response.
+There are alse `responseData()` and `responseString()` can give us a response.
+
+#### responseData
+
+```swift
+Pita.build(HTTPMethod: .GET, url: "https://httpbin.org/get?hello=Hello%20Pitaya!")
+    .responseData({ (data, response) -> Void in
+        dump(data)
+}
+```
+#### responseString
+
+```swift
+Pita.build(HTTPMethod: .GET, url: "https://httpbin.org/get?hello=Hello%20Pitaya!")
+    .responseString { (string, response) -> Void in
+        print(string)
+}
+```
 
 ### Error callback
 
 ```swift
-.onNetworkError({ (error) -> Void in
-    print("network offline!")
-})
+Pita.build(HTTPMethod: .GET, url: "https://httpbin.org/get?hello=Hello%20Pitaya!")
+    .onNetworkError({ (error) -> Void in
+        print("network offline!")
+    })
+    .responseJSON { (json, response) -> Void in
+        print(json["args"]["hello"].stringValue)
+}
+
 ```
 
 ### Basic Auth
