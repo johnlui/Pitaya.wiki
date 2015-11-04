@@ -175,4 +175,4 @@ pitaya.responseJSON { (json, response) -> Void in
 }
 ```
 
-You can get data in NSData or String type by using [some other methods](#response).
+You can also get data in NSData or String type by using [some other methods](#response).
