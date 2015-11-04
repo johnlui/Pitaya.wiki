@@ -148,7 +148,7 @@ Pita.build(HTTPMethod: .POST, url: "http://httpbin.org/post")
 ### build up a Pitaya object
 
 ```swift
-let pita = Pita.build(HTTPMethod: .GET, url: "https://httpbin.org/get?hello=Hello%20Pitaya!")
+let pitaya = Pita.build(HTTPMethod: .GET, url: "https://httpbin.org/get?hello=Hello%20Pitaya!")
 ```
 
 ### change something of the Pitaya object
