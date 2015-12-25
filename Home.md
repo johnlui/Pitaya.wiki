@@ -175,4 +175,18 @@ pitaya.responseJSON { (json, response) -> Void in
 }
 ```
 
+## Control
+
+### cancel the request
+
+```swift
+let pita = Pita.build(HTTPMethod: .GET, url: "http://httpbin.org/")
+pita.responseString { (string, response) -> Void in
+    print(string)
+}
+pita.cancel { () -> Void in
+    print("Request Cancelled!")
+}
+```
+
 You can also get data in NSData or String type by using [some other methods](#response).
