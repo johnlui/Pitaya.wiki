@@ -52,6 +52,16 @@ Pita.build(HTTPMethod: .GET, url: "https://httpbin.org/get?hello=Hello%20Pitaya!
 
 ```
 
+### Sync Request
+
+```swift
+Pita.build(HTTPMethod: .GET, url: "http://httpbin.org/delay/3", timeout: 10, execution: .sync)
+	.responseString { (string, response) in
+            self.resultLabel.text = string
+        }
+```
+
+
 ### HTTP Basic Auth
 
 ```swift
